@@ -24,8 +24,6 @@ use Infrangible\Task\Model\ResourceModel\RunFactory as RunResourceFactory;
 use Infrangible\Task\Model\RunFactory;
 use Infrangible\Task\Task\Base;
 use Magento\Framework\App\Filesystem\DirectoryList;
-use Magento\Framework\Exception\FileSystemException;
-use Magento\Framework\Exception\ValidatorException;
 use Magento\Framework\Filesystem\Driver\File;
 use Psr\Log\LoggerInterface;
 
@@ -98,8 +96,6 @@ class Housekeeping extends Base
      * Runs the enabled parts.
      *
      * @return bool false if a file could not be deleted or a setting is invalid
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     protected function runTask(): bool
     {
@@ -155,8 +151,6 @@ class Housekeeping extends Base
      * Reports or deletes the unused images.
      *
      * @return bool
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     private function processImages(): bool
     {
