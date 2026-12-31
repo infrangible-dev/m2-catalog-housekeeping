@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_cataloghousekeeping" translate="label" type="text" sortOrder="1230" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Catalog Housekeeping</label>
+            <tab>infrangible</tab>
+            <resource>Infrangible_CatalogHousekeeping::config_infrangible_cataloghousekeeping</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enabled</label>
+                    <comment>The results are in the log of the run under Infrangible Solutions > Tasks > Runs.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="images" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Unused Images</label>
+                    <comment>Deleted images cannot be restored. Please check the report first.</comment>
+                    <source_model>Infrangible\CatalogHousekeeping\Model\Config\Source\Action</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="image_days" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Unused Images Older Than (Days)</label>
+                    <comment>Newer files may belong to a product that is not saved yet.</comment>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="values" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Unused Attribute Values</label>
+                    <comment>Values that Magento no longer reads, because the type of the attribute was changed.</comment>
+                    <source_model>Infrangible\CatalogHousekeeping\Model\Config\Source\Action</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="report_products" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>List Unused Attributes and Products</label>
+                    <comment>Attributes without values, products that nobody can find and configurable products without variants. They are never deleted.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+        <section id="task_catalog_housekeeping" translate="label" type="text" sortOrder="1230" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Catalog Housekeeping</label>
+            <tab>tasks</tab>
+            <resource>Infrangible_CatalogHousekeeping::config_infrangible_cataloghousekeeping</resource>
+            <group id="execution" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Execution</label>
+                <field id="cron_expression" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Cron Expression</label>
+                    <backend_model>Infrangible\CatalogHousekeeping\Task\Cron\Execution\Housekeeping</backend_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
