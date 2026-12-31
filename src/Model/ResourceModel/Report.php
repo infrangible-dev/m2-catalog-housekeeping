@@ -87,8 +87,10 @@ class Report
             $select->where("attribute.backend_table IS NULL OR attribute.backend_table = ''");
             $select->where(sprintf('NOT EXISTS (%s)', $values->assemble()));
 
-            $attributeCodes = array_merge($attributeCodes, $this->getStrings($connection->fetchCol($select)));
+            $attributeCodes[] = $this->getStrings($connection->fetchCol($select));
         }
+
+        $attributeCodes = array_merge(...$attributeCodes);
 
         sort($attributeCodes);
 

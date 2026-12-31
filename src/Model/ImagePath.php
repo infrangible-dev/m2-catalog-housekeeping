@@ -68,6 +68,7 @@ class ImagePath
         $paths = [];
 
         foreach ($matches[ 1 ] as $match) {
+            // phpcs:ignore Magento2.Functions.DiscouragedFunction -- there is no function of Magento for paths
             $path = str_replace('\\', '', rawurldecode($match));
 
             $paths[] = $path;
