@@ -17,7 +17,6 @@ use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\DataObject;
 use Magento\Framework\Event\ManagerInterface;
 use Magento\Framework\Exception\FileSystemException;
-use Magento\Framework\Exception\ValidatorException;
 use Magento\Framework\Filesystem;
 
 /**
@@ -53,8 +52,6 @@ class UnusedImages
      *
      * @return Generator
      * @phpstan-return Generator<string, int>
-     * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function find(int $days): Generator
     {
@@ -69,7 +66,7 @@ class UnusedImages
         $time = time() - $days * self::SECONDS_PER_DAY;
 
         foreach ($media->read(ImagePath::DIRECTORY) as $firstPath) {
-            $first = basename($firstPath);
+            $first = $this->getName($firstPath);
 
             // the directories of product images have a single character
             if (mb_strlen($first) !== 1 || ! $media->isDirectory($firstPath)) {
@@ -79,12 +76,12 @@ class UnusedImages
             $used = $this->imagesResource->getUsedPaths($first) + $protected;
 
             foreach ($media->read($firstPath) as $secondPath) {
-                if (mb_strlen(basename($secondPath)) !== 1 || ! $media->isDirectory($secondPath)) {
+                if (mb_strlen($this->getName($secondPath)) !== 1 || ! $media->isDirectory($secondPath)) {
                     continue;
                 }
 
                 foreach ($media->read($secondPath) as $file) {
-                    $path = sprintf('%s/%s/%s', $first, basename($secondPath), basename($file));
+                    $path = sprintf('%s/%s/%s', $first, $this->getName($secondPath), $this->getName($file));
 
                     if (isset($used[ $path ]) || ! $this->imagePath->isProductImage($path) || ! $media->isFile($file)) {
                         continue;
@@ -108,11 +105,24 @@ class UnusedImages
      *
      * @return void
      * @throws FileSystemException
-     * @throws ValidatorException
      */
     public function delete(string $path): void
     {
         $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA)->delete(ImagePath::DIRECTORY . '/' . $path);
+    }
+
+    /**
+     * Returns the last part of a path. In contrast to basename(), it does not depend on the locale of the server.
+     *
+     * @param string $path
+     *
+     * @return string
+     */
+    private function getName(string $path): string
+    {
+        $parts = explode('/', rtrim($path, '/'));
+
+        return end($parts);
     }
 
     /**
