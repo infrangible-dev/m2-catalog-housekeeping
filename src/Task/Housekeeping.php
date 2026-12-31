@@ -120,7 +120,10 @@ class Housekeeping extends Base
                 'products that are not visible and belong to no other product',
                 $this->reportResource->getUnlinkedProducts()
             );
-            $this->logList('configurable products without variants', $this->reportResource->getEmptyConfigurableProducts());
+            $this->logList(
+                'configurable products without variants',
+                $this->reportResource->getEmptyConfigurableProducts()
+            );
         }
 
         return $result;

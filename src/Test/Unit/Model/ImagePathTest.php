@@ -45,7 +45,7 @@ class ImagePathTest extends TestCase
             'image'           => ['s/h/shirt.jpg', true],
             'upper case'      => ['S/H/SHIRT.JPG', true],
             'short name'      => ['s/_/s.png', true],
-            'umlaut'          => ['ü/b/über.webp', true],
+            'umlaut'          => ['ü/x/üx.webp', true],
             'cache'           => ['cache/abc/s/h/shirt.jpg', false],
             'placeholder'     => ['placeholder/default/image.jpg', false],
             'watermark'       => ['watermark/default/image.png', false],
